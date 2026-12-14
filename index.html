@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>민선아, 생일 축하해</title>
-<meta name="claude:search" content="구민선의 생일을 축하하는 인터랙티브 생일 카드 페이지. 봉투를 열고, 케이크의 촛불을 눌러 끄면 색종이가 터지고 생일 축하 노래가 흐르며, 풍선을 터뜨려 숨은 메시지를 읽고 손편지를 볼 수 있다. 라즈베리색과 버터 옐로 배경의 일러스트 포스터 스타일 e-카드.">
+<meta name="claude:search" content="구민선의 생일을 축하하는 인터랙티브 생일 카드 페이지. 봉투를 열고, 케이크의 촛불을 눌러 끄면 색종이가 터지고 생일 축하 노래가 흐르며, 풍선을 터뜨려 숨은 메시지를 읽고 소원을 별로 띄울 수 있다. 라즈베리색과 버터 옐로 배경의 일러스트 포스터 스타일 e-카드.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -72,16 +72,6 @@ button:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
 @keyframes pop{to{transform:scale(1.5);opacity:0}}
 .note{position:absolute;inset:10px 0;background:#fffdf6;border-radius:14px;padding:18px 16px;display:grid;place-items:center;text-align:center;font:21px/1.35 Gaegu;font-weight:700;color:#5a1428;box-shadow:0 6px 0 #0001;animation:in .4s both}
 @keyframes in{from{transform:scale(.6) rotate(-6deg);opacity:0}}
-
-/* letter */
-.letter{background:var(--deep);padding:64px 16px 72px}
-.paper{max-width:720px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px #0004;rotate:-.6deg;background-image:repeating-linear-gradient(transparent 0 37px,light-dark(#f3d3dc,#4a242c) 37px 38px);background-position:0 14px}
-.paper h2{font:700 34px/1.2 Gaegu;color:var(--rasp)}
-:root[data-theme=dark] .paper h2,.paper h2{color:light-dark(#d6214f,#ff8fab)}
-.paper p{font:22px/38px Gaegu;margin:0 0 38px}
-.paper .sign{text-align:right;margin:0}
-.cursor{display:inline-block;width:2px;height:1em;background:currentColor;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 
 /* wish */
 .wish{background:var(--rasp);color:#fff;padding:56px 16px 64px;text-align:center}
@@ -159,12 +149,6 @@ footer{background:var(--deep);color:#ffc9d6;text-align:center;padding:22px 16px;
   </div>
 </section>
 
-<section class="letter">
-  <div class="paper">
-    <h2>민선이에게</h2>
-    <div id="letter" aria-live="off"></div>
-  </div>
-</section>
 
 <section class="wish">
   <div class="wrap">
@@ -306,30 +290,6 @@ $('#field').addEventListener('click',e=>{
   tone(220,0,.08,'square',.12);tone(1400,0,.05,'sawtooth',.05);
   setTimeout(()=>{const n=document.createElement('div');n.className='note';n.textContent=msgs[b.dataset.i];b.parentNode.replaceChild(n,b);},230);
 });
-
-/* letter typewriter */
-const letter=[
-  '민선아, 생일 진심으로 축하해!',
-  '네 옆에 있으면 평범한 하루도 이상하게 즐거워져. 늘 먼저 웃어주고, 힘들 때 말없이 곁에 있어줘서 정말 고마워.',
-  '올 한 해도 고생 많았어. 다가오는 새해에는 바라는 일들이 하나씩 이루어지고, 좋은 사람들과 맛있는 것들로 가득하길 바랄게.',
-  '오늘만큼은 세상에서 제일 행복한 사람이 되기를.'
-];
-const sign='— 너의 친구가';
-const box=$('#letter');let typed=false;
-function typeLetter(){
-  if(typed)return;typed=true;
-  if(reduce){box.innerHTML=letter.map(t=>`<p>${t}</p>`).join('')+`<p class="sign">${sign}</p>`;return;}
-  const all=[...letter.map(t=>[t,'']),[sign,'sign']];let pi=0,ci=0,p=null;
-  const cur=document.createElement('span');cur.className='cursor';
-  (function tick(){
-    if(pi>=all.length){cur.remove();return;}
-    if(!p){p=document.createElement('p');if(all[pi][1])p.className='sign';box.appendChild(p);p.appendChild(document.createTextNode(''));p.appendChild(cur);}
-    p.firstChild.data=all[pi][0].slice(0,++ci);
-    if(ci>=all[pi][0].length){pi++;ci=0;p=null;setTimeout(tick,350);}else setTimeout(tick,45);
-  })();
-}
-const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){typeLetter();io.disconnect();}},{threshold:.3});
-io.observe(box.parentNode);
 
 /* wishes */
 const sky=$('#sky');let wishes=[];
